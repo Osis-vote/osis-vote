@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemilihan Ketua & Wakil OSIS</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      width: 280px;
+      padding: 20px;
+      margin: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 10px 0 5px;
+    }
+
+    .visi-misi {
+      font-size: 14px;
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    button {
+      background-color: #00c896;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #02a97b;
+    }
+
+    .thanks {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 50px;
+    }
+
+    .results {
+      margin-top: 40px;
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+    .bar {
+      height: 20px;
+      border-radius: 10px;
+      background: #00e6b8;
+      margin-top: 5px;
+      transition: width 0.5s;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗳️ PEMILIHAN KETUA & WAKIL OSIS</h1>
+
+  <div class="container" id="paslon-container">
+    <div class="card">
+      <img src="https://placehold.co/300x200?text=Paslon+1" alt="Paslon 1">
+      <h2>Paslon 1: Andi & Rina</h2>
+      <div class="visi-misi">
+        <strong>Visi:</strong> Membuat sekolah lebih berprestasi dan berkarakter.<br>
+        <strong>Misi:</strong> Menumbuhkan semangat belajar, mempererat solidaritas antar siswa.
+      </div>
+      <button onclick="vote('Paslon 1')">Pilih Paslon 1</button>
+    </div>
+
+    <div class="card">
+      <img src="https://placehold.co/300x200?text=Paslon+2" alt="Paslon 2">
+      <h2>Paslon 2: Budi & Siti</h2>
+      <div class="visi-misi">
+        <strong>Visi:</strong> Sekolah yang aktif, kreatif, dan inovatif.<br>
+        <strong>Misi:</strong> Menyediakan kegiatan positif dan pengembangan bakat siswa.
+      </div>
+      <button onclick="vote('Paslon 2')">Pilih Paslon 2</button>
+    </div>
+
+    <div class="card">
+      <img src="https://placehold.co/300x200?text=Paslon+3" alt="Paslon 3">
+      <h2>Paslon 3: Citra & Dimas</h2>
+      <div class="visi-misi">
+        <strong>Visi:</strong> OSIS yang transparan dan peduli terhadap siswa.<br>
+        <strong>Misi:</strong> Menampung aspirasi dan memperjuangkan hak siswa.
+      </div>
+      <button onclick="vote('Paslon 3')">Pilih Paslon 3</button>
+    </div>
+
+    <div class="card">
+      <img src="https://placehold.co/300x200?text=Paslon+4" alt="Paslon 4">
+      <h2>Paslon 4: Deni & Maya</h2>
+      <div class="visi-misi">
+        <strong>Visi:</strong> Sekolah yang disiplin, bersih, dan berintegritas.<br>
+        <strong>Misi:</strong> Menjadi teladan bagi seluruh siswa dalam sikap dan tanggung jawab.
+      </div>
+      <button onclick="vote('Paslon 4')">Pilih Paslon 4</button>
+    </div>
+  </div>
+
+  <div class="thanks" id="thanks" style="display: none;">
+    💖 Terima kasih sudah memilih! 💖
+  </div>
+
+  <div class="results" id="results">
+    <h2>📊 Hasil Voting Sementara</h2>
+    <div id="result-bars"></div>
+  </div>
+
+  <script>
+    function vote(paslon) {
+      fetch("/vote", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({paslon: paslon})
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("paslon-container").style.display = "none";
+        document.getElementById("thanks").style.display = "block";
+        updateResults();
+        setTimeout(() => {
+          document.getElementById("thanks").style.display = "none";
+          document.getElementById("paslon-container").style.display = "flex";
+        }, 10000);
+      });
+    }
+
+    function updateResults() {
+      fetch("/results")
+        .then(res => res.json())
+        .then(votes => {
+          let resultBars = document.getElementById("result-bars");
+          resultBars.innerHTML = "";
+          let total = Object.values(votes).reduce((a, b) => a + b, 0) || 1;
+          for (let [paslon, count] of Object.entries(votes)) {
+            let percent = ((count / total) * 100).toFixed(1);
+            resultBars.innerHTML += `
+              <div><strong>${paslon}</strong>: ${count} suara (${percent}%)</div>
+              <div class="bar" style="width:${percent}%"></div>
+            `;
+          }
+        });
+    }
+
+    setInterval(updateResults, 3000); // Update otomatis setiap 3 detik
+    updateResults();
+  </script>
+</body>
+</html>

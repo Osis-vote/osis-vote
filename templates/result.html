@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hasil Pemilihan OSIS</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen p-6">
+  <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-6">
+    <h1 class="text-3xl font-bold text-center mb-4">📊 Hasil Pemilihan OSIS</h1>
+
+    <table class="w-full border text-center">
+      <tr class="bg-blue-500 text-white">
+        <th>No</th>
+        <th>Ketua</th>
+        <th>Wakil</th>
+        <th>Suara</th>
+      </tr>
+      {% for p in paslon %}
+      <tr class="border">
+        <td>{{loop.index}}</td>
+        <td>{{p.ketua}}</td>
+        <td>{{p.wakil}}</td>
+        <td>{{p.suara}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    {% if pemenang %}
+    <div class="mt-6 text-center">
+      <h2 class="text-2xl font-bold text-green-600">🏆 Pemenang: {{pemenang.ketua}} & {{pemenang.wakil}}</h2>
+      <p class="text-gray-500">Total Suara Masuk: {{total}}</p>
+    </div>
+    {% endif %}
+
+    <div class="mt-6 text-center">
+      <a href="/" class="bg-blue-600 text-white px-4 py-2 rounded">Kembali ke Voting</a>
+    </div>
+  </div>
+</body>
+</html>

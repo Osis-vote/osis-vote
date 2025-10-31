@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Tambah Paslon OSIS</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen p-6">
+  <div class="max-w-xl mx-auto bg-white rounded-xl shadow-lg p-6">
+    <h1 class="text-2xl font-bold mb-4 text-center">🧑‍💼 Tambah Paslon OSIS</h1>
+
+    <form action="/admin" method="POST" class="space-y-4">
+      <input name="ketua" class="w-full border p-2 rounded" placeholder="Nama Ketua" required>
+      <input name="wakil" class="w-full border p-2 rounded" placeholder="Nama Wakil" required>
+      <textarea name="visi" class="w-full border p-2 rounded" placeholder="Visi" required></textarea>
+      <textarea name="misi" class="w-full border p-2 rounded" placeholder="Misi" required></textarea>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded w-full">Tambah Paslon</button>
+    </form>
+
+    <hr class="my-4">
+    <h2 class="text-xl font-bold mb-2 text-center">📋 Daftar Paslon</h2>
+    <ul class="list-disc pl-6">
+      {% for p in paslon %}
+      <li>{{p.ketua}} & {{p.wakil}}</li>
+      {% endfor %}
+    </ul>
+
+    <form action="/reset" method="POST" class="mt-4 text-center">
+      <button class="bg-red-500 text-white px-4 py-2 rounded">Reset Suara</button>
+    </form>
+  </div>
+</body>
+</html>
